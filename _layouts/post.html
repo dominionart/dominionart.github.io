@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% include language.html %}
+<article class="entry">
+  <a class="back" href="{{ home | append: '#work' | relative_url }}">← {{ ui.back }}</a>
+  {% if page.content_language != locale %}
+    <p class="language-note">{{ ui.fallback }} <span lang="{{ page.content_language }}">{{ site.data.languages.languages[page.content_language] }}</span></p>
+  {% endif %}
+  <header class="entry-heading" lang="{{ page.content_language }}">
+    {% include date.html date=page.date %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+  </header>
+  <div class="prose" data-article-images lang="{{ page.content_language }}">
+    {% assign slides = page.media | default: page.photos %}
+    {% for slide in slides %}
+      {% if slide.type == 'video' %}
+        <figure>
+          <video class="entry-video" src="{% include media-url.html src=slide.src %}"{% if slide.poster and slide.poster != empty %} poster="{% include media-url.html src=slide.poster %}"{% endif %} aria-label="{{ slide.alt | escape }}" controls playsinline preload="none"></video>
+          {% if slide.caption and slide.caption != empty %}<figcaption>{{ slide.caption | escape }}</figcaption>{% endif %}
+        </figure>
+      {% else %}
+        {% include photo.html src=slide.src alt=slide.alt caption=slide.caption %}
+      {% endif %}
+    {% endfor %}
+    {% include article-content.html %}
+  </div>
+</article>

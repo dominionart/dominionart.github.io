@@ -1,0 +1,19 @@
+title: DominionArt
+description: EU professional photographer. Mastering portraits, advertising and fashion editorials.
+booking_email: agramtida@gmail.com
+booking_email_placeholder: false
+baseurl: ""
+url: "https://dominionart.github.io"
+image_cdn: "/assets/"
+# Optional public ImageKit library URL for local editing or custom delivery domains.
+# imagekit_endpoint: "https://ik.imagekit.io/your_id/afterlight/"
+# Public URL of the upload authorization Worker. Empty keeps the native picker.
+upload_auth_url: "https://afterlight-upload-auth.dominionweb.workers.dev"
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

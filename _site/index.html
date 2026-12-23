@@ -1,0 +1,357 @@
+<!doctype html>
+
+
+
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afterlight</title>
+  <meta name="description" content="EU professional photographer. Mastering portraits, advertising and fashion editorials.">
+  
+    <link rel="canonical" href="http://localhost:4000/en/">
+    
+      <link rel="alternate" hreflang="en" href="http://localhost:4000/en/">
+    
+      <link rel="alternate" hreflang="hr" href="http://localhost:4000/hr/">
+    
+  
+  
+    <script>
+      const languages = {"en":"/en/","hr":"/hr/"};
+      let preferred;
+      try { preferred = localStorage.getItem('afterlight-language'); } catch {}
+      const browserLanguage = navigator.languages.map(tag => tag.split('-')[0]).find(code => Object.hasOwn(languages, code));
+      const selected = Object.hasOwn(languages, preferred) ? preferred : browserLanguage || "en";
+      location.replace("" + languages[selected] + location.search + location.hash);
+    </script>
+  
+  <script>
+    try {
+      if (localStorage.getItem('afterlight-appearance') === 'light') {
+        document.documentElement.dataset.appearance = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link type="application/atom+xml" rel="alternate" href="http://localhost:4000/feed.xml" title="Afterlight" />
+  <script defer src="/assets/theme.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/en/" aria-label="Afterlight">
+        <span class="brand-name">Afterlight</span>
+        <img class="brand-logo" src="/assets/logo.svg" alt="" width="556" height="137" hidden>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/en/" aria-current="page">Work</a>
+        <a href="/en/about/">About</a>
+        <a class="contact-link" href="/en/contact/">Contact</a>
+        <details class="language-menu">
+          <summary aria-label="Language · EN">EN</summary>
+          <div>
+            
+              
+              
+              <a lang="en" data-language="en" href="/en/" aria-current="true">English</a>
+            
+              
+              
+              <a lang="hr" data-language="hr" href="/hr/">Hrvatski</a>
+            
+          </div>
+        </details>
+        <button class="appearance-toggle" type="button" aria-label="Light mode" aria-pressed="false" title="Light mode" hidden>
+          <span aria-hidden="true">☀</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+
+
+
+<section class="intro">
+  <img class="intro-image" src="/assets/photos/sljeme.jpg" alt="" width="1920" height="1536" fetchpriority="high">
+  <div class="intro-copy">
+    <h1>Afterlight</h1>
+    <p>EU professional photographer. Mastering portraits, advertising and fashion editorials.</p>
+    <div class="intro-actions">
+      <a class="booking-button" href="/en/contact/">Book a shoot <span aria-hidden="true">↗</span></a>
+      <a class="work-link" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+<section id="work" aria-labelledby="latest">
+  <div class="feed-heading">
+    <h2 id="latest">Selected work</h2>
+    
+    
+      <div class="filters" role="group" aria-label="Filter work" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        
+        
+          
+            
+            
+          
+            
+            
+              <button type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
+              
+        
+          
+            
+            
+          
+            
+            
+          
+            
+            
+          
+        
+          
+            
+            
+          
+            
+            
+          
+            
+            
+          
+        
+          
+            
+            
+              <button type="button" data-filter="journal" aria-pressed="false">Journal</button>
+              
+        
+      </div>
+    
+  </div>
+  <div class="feed">
+    
+      
+      
+      
+      
+      
+      
+      <article lang="en" class="card" data-kind="journal">
+        <a class="card-link" href="/en/mazuko-and-the-penguins/">
+          <div class="card-image">
+            <img src="/assets/photos/cat.jpg" alt="" >
+            <span class="card-type">Field notes</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="card-copy">
+              <time lang="en" datetime="2026-12-23T07:22:18+01:00">December 23, 2026</time>
+
+              <h3>Mazuko and the Penguins</h3>
+              <p></p>
+            </div>
+          </div>
+        </a>
+        
+      </article>
+    
+      
+      
+      
+      
+      
+      
+      <article lang="en" class="card" data-kind="fashion">
+        <a class="card-link" href="/en/obey-your-master/" data-gallery aria-haspopup="dialog">
+          <div class="card-image">
+            <img src="/assets/videos/video2-thumbnail.jpeg" alt="" loading="lazy">
+            <span class="card-type">Video</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="card-copy">
+              <time lang="en" datetime="2026-12-23T07:10:32+01:00">December 23, 2026</time>
+
+              <h3>Obey your master</h3>
+              <p>Obey your master</p>
+            </div>
+          </div>
+        </a>
+        
+          <template>
+            
+              <span data-src="/assets/videos/video2.mp4" data-alt="Obey your master fashion video" data-caption="Obey your master" data-type="video" data-poster="/assets/videos/video2-thumbnail.jpeg"></span>
+            
+          </template>
+        
+      </article>
+    
+      
+      
+      
+      
+      
+      
+      <article lang="en" class="card" data-kind="fashion">
+        <a class="card-link" href="/en/to-know-her-is-to-see/" data-gallery aria-haspopup="dialog">
+          <div class="card-image">
+            <img src="/assets/photos/481663392_1194904905974361_6122753044948353033_n.jpg" alt="" loading="lazy">
+            <span class="card-type">Slideshow · 3</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="card-copy">
+              <time lang="en" datetime="2026-12-23T06:57:35+01:00">December 23, 2026</time>
+
+              <h3>To Know Her Is to See</h3>
+              <p>To know her is to see that nothing is as it seems She&#39;ll show her true face when you&#39;re stripped of all belief Sweet tyrant, laying out the co...</p>
+            </div>
+          </div>
+        </a>
+        
+          <template>
+            
+              <span data-src="/assets/photos/481663392_1194904905974361_6122753044948353033_n.jpg" data-alt="Fashion portrait of Sanny at Mint Room Studios" data-caption="To know her is to see
+
+that nothing is as it seems
+
+She&#39;ll show her true face
+
+when you&#39;re stripped of all belief
+
+Sweet tyrant, laying out
+
+the course with what you need
+
+To send you through
+
+the veils of eternity
+
+... .. ... ... ...
+
+#beauty: Sanny
+
+#mua: Dora Vučemilović Makeup Art
+
+#place: Mint Room Studios Toronto
+
+#photo &amp; #magic: Deyan Dominionart"></span>
+            
+              <span data-src="/assets/photos/482138077_1194905099307675_5064113149884714254_n.jpg" data-alt="Fashion portrait of Sanny at Mint Room Studios" data-caption="To know her is to see
+
+that nothing is as it seems
+
+She&#39;ll show her true face
+
+when you&#39;re stripped of all belief
+
+Sweet tyrant, laying out
+
+the course with what you need
+
+To send you through
+
+the veils of eternity
+
+... .. ... ... ...
+
+#beauty: Sanny
+
+#mua: Dora Vučemilović Makeup Art
+
+#place: Mint Room Studios Toronto
+
+#photo &amp; #magic: Deyan Dominionart"></span>
+            
+              <span data-src="/assets/photos/482250022_1194904902641028_3874892175075786177_n.jpg" data-alt="Fashion portrait of Sanny at Mint Room Studios" data-caption="To know her is to see
+
+that nothing is as it seems
+
+She&#39;ll show her true face
+
+when you&#39;re stripped of all belief
+
+Sweet tyrant, laying out
+
+the course with what you need
+
+To send you through
+
+the veils of eternity
+
+... .. ... ... ...
+
+#beauty: Sanny
+
+#mua: Dora Vučemilović Makeup Art
+
+#place: Mint Room Studios Toronto
+
+#photo &amp; #magic: Deyan Dominionart"></span>
+            
+          </template>
+        
+      </article>
+    
+  </div>
+  <p data-empty hidden>No entries in this category yet.</p>
+</section>
+</main>
+  <footer class="shell footer">
+    <span>Afterlight</span>
+    <div class="footer-links">
+      
+        <a class="footer-social" href="https://www.facebook.com/dominionart.deyan" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  
+      <path d="M14 22v-9h3l.5-3.5H14V7.25c0-1 .3-1.75 1.8-1.75H18V2.4a28 28 0 0 0-3-.2c-3 0-5 1.85-5 5.2v2.1H7V13h3v9Z"/>
+    
+</svg>
+
+        </a>
+      
+        <a class="footer-social" href="https://www.instagram.com/deyan_dominionart" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  
+      <g fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+      </g>
+      <circle cx="17.5" cy="6.7" r="1.15"/>
+    
+</svg>
+
+        </a>
+      
+        <a class="footer-social" href="https://www.linkedin.com/in/deyanbaric" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  
+      <circle cx="5" cy="5" r="2"/>
+      <path d="M3.3 8.5h3.4V21H3.3zM10 8.5h3.3v1.7a4 4 0 0 1 3.6-2c3.5 0 4.1 2.2 4.1 5V21h-3.5v-6.9c0-1.6-.3-2.7-1.9-2.7s-2.1 1.2-2.1 2.7V21H10z"/>
+  
+</svg>
+
+        </a>
+      
+    </div>
+    <a class="footer-contact" href="/en/contact/">Contact</a>
+  </footer>
+  <dialog data-loading="Loading video…" data-error="Video could not be loaded." data-photo="View photo" data-video="Video" class="viewer" aria-labelledby="viewer-title">
+  <header class="viewer-header">
+    <h2 id="viewer-title"></h2>
+    <button class="viewer-button close-viewer" type="button" aria-label="Close viewer" autofocus>×</button>
+  </header>
+  <div class="viewer-stage">
+    <img class="viewer-image" alt="" draggable="false">
+    <video class="viewer-video" playsinline preload="auto" hidden></video>
+    <div class="viewer-video-status" role="status" hidden></div>
+    <button class="viewer-button previous" type="button" aria-label="Previous slide">‹</button>
+    <button class="viewer-button next" type="button" aria-label="Next slide">›</button>
+  </div>
+  <div class="viewer-details" aria-live="polite" aria-atomic="true">
+    <span class="viewer-position"></span>
+    <p class="viewer-caption"></p>
+  </div>
+</dialog>
+
+</body>
+</html>

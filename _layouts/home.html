@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{% include language.html %}
+<section class="intro">
+  <img class="intro-image" src="{% include media-url.html src='/assets/photos/sljeme.jpg' %}" alt="" width="1920" height="1536" fetchpriority="high">
+  <div class="intro-copy">
+    <h1>{{ site.title | escape }}</h1>
+    <p>{{ ui.intro }}</p>
+    <div class="intro-actions">
+      <a class="booking-button" href="{{ home | append: 'contact/' | relative_url }}">{{ ui.book }} <span aria-hidden="true">↗</span></a>
+      <a class="work-link" href="#work">{{ ui.explore }} <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+<section id="work" aria-labelledby="latest">
+  <div class="feed-heading">
+    <h2 id="latest">{{ ui.selected }}</h2>
+    {% assign visible_entries = page.entries | where_exp: "entry", "entry.portfolio_hidden != true" %}
+    {% if visible_entries.size > 0 %}
+      <div class="filters" role="group" aria-label="{{ ui.filter }}" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">{{ ui.all }}</button>
+        {% assign label_key = "label_" | append: locale %}
+        {% for category in site.data.categories.items %}
+          {% for post in visible_entries %}
+            {% assign post_category = post.section | default: 'journal' %}
+            {% if post_category == category.value %}
+              <button type="button" data-filter="{{ category.value | escape }}" aria-pressed="false">{{ category[label_key] | default: category.label | escape }}</button>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="feed">
+    {% for post in visible_entries %}
+      {% assign slides = post.media | default: post.photos %}
+      {% assign count = slides | size %}
+      {% assign first = slides.first %}
+      {% assign cover = first.src | default: post.cover | default: nil %}
+      {% if first.type == 'video' %}{% assign cover = first.poster | default: post.cover | default: nil %}{% endif %}
+      {% capture label %}{% if count > 1 %}{% if post.media and post.media != empty %}{{ ui.slideshow }}{% else %}{{ ui.set }}{% endif %}{% elsif first.type == 'video' %}{{ ui.video }}{% elsif count == 1 %}{{ ui.single }}{% else %}{{ ui.notes }}{% endif %}{% endcapture %}
+      <article lang="{{ post.content_language }}" class="card" data-kind="{{ post.section | default: 'journal' | escape }}">
+        <a class="card-link" href="{{ post.url | relative_url }}"{% if count > 0 %} data-gallery aria-haspopup="dialog"{% endif %}>
+          <div class="card-image{% unless cover %} no-cover{% endunless %}">
+            {% if cover %}<img src="{% include media-url.html src=cover %}" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}>{% endif %}
+            <span class="card-type">{{ post.label | default: label | escape }}{% if count > 1 %} · {{ count }}{% endif %}</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="card-copy">
+              {% include date.html date=post.date %}
+              <h3>{{ post.title | escape }}</h3>
+              <p>{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 145 | escape }}</p>
+            </div>
+          </div>
+        </a>
+        {% if count > 0 %}
+          <template>
+            {% for slide in slides %}
+              <span data-src="{% include media-url.html src=slide.src %}" data-alt="{{ slide.alt | escape }}" data-caption="{{ slide.caption | default: post.summary | escape }}"{% if slide.type == 'video' %} data-type="video"{% if slide.poster and slide.poster != empty %} data-poster="{% include media-url.html src=slide.poster %}"{% endif %}{% endif %}></span>
+            {% endfor %}
+          </template>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  <p data-empty hidden>{{ ui.empty }}</p>
+</section>

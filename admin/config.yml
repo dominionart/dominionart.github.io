@@ -1,0 +1,147 @@
+backend:
+  name: github
+  repo: dominionart/dominionart.github.io
+  branch: main
+  # For GitHub App sign-in, set this to the deployed Authenticator Worker URL.
+  # base_url: https://your-worker.your-subdomain.workers.dev
+
+site_url: https://dominionart.github.io
+app_title: DominionArt
+publish_mode: editorial_workflow
+output:
+  omit_empty_optional_fields: true
+media_folder: assets/photos
+public_folder: /assets/photos
+
+i18n:
+  structure: multiple_files
+  locales: [en, hr]
+  default_locale: en
+  omit_default_locale_from_file_path: true
+  initial_locales: default
+
+collections:
+  - &english_posts
+    name: posts
+    i18n: true
+    label: English originals
+    label_singular: Post
+    folder: _posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {name: title, i18n: true, label: Title, widget: string}
+      - {name: date, i18n: duplicate, label: Publication date, widget: datetime, default: "{{now}}", required: false}
+      - name: section
+        label: Category
+        i18n: duplicate
+        widget: relation
+        collection: settings
+        file: categories
+        value_field: items.*.value
+        display_fields: [items.*.label]
+        search_fields: [items.*.label]
+        required: false
+        hint: Posts without a category use the journal key.
+      - {name: summary, i18n: true, label: Summary, widget: text, required: false}
+      - {name: label, i18n: true, label: Thumbnail label, widget: string, required: false}
+      - {name: cover, i18n: duplicate, label: Article cover, widget: image, required: false}
+      - name: body
+        label: Article
+        i18n: true
+        widget: richtext
+        required: false
+        editor_components: [photo, image, code-block]
+        hint: For a written article, leave both slideshow lists empty.
+      - name: media
+        label: Slideshow
+        widget: list
+        i18n: true
+        required: false
+        collapsed: true
+        allow_reorder: true
+        thumbnail: src
+        summary: "{{fields.alt}}"
+        hint: Add one item per photo or video. Drag items to reorder. The first photo or video poster is the thumbnail.
+        fields:
+          - {name: type, i18n: duplicate, label: Type, widget: select, options: [photo, video], default: photo}
+          - {name: src, i18n: duplicate, label: Photo or video, widget: file, accept: "image/*,video/*", hint: "Match Type to the selected file. Upload to photos/ or videos/."}
+          - {name: poster, i18n: duplicate, label: Video poster, widget: image, required: false}
+          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: caption, i18n: true, label: Caption, widget: text, required: false}
+      - name: photos
+        label: Photo collection
+        widget: list
+        i18n: true
+        required: false
+        collapsed: true
+        allow_reorder: true
+        thumbnail: src
+        hint: Drag to reorder photos. Leave this empty when using Slideshow.
+        summary: "{{fields.alt}}"
+        fields:
+          - {name: src, i18n: duplicate, label: Photo, widget: image}
+          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: caption, i18n: true, label: Caption, widget: text, required: false}
+      - {name: portfolio_hidden, i18n: duplicate, label: Hide from portfolio, widget: boolean, default: false, required: false}
+
+  - <<: *english_posts
+    name: croatian_posts
+    label: Croatian originals
+    folder: hr/_posts
+    i18n:
+      structure: multiple_files
+      locales: [hr, en]
+      default_locale: hr
+      omit_default_locale_from_file_path: true
+      initial_locales: default
+
+  - name: settings
+    label: Settings
+    files:
+      - name: categories
+        label: Categories
+        file: _data/categories.yml
+        format: yaml
+        fields:
+          - name: items
+            label: Categories
+            widget: list
+            summary: "{{fields.label}}"
+            hint: Drag to reorder the filters. Reassign posts before removing a category.
+            fields:
+              - {name: label, label: Display name, widget: string}
+              - {name: label_hr, label: Croatian display name, widget: string, required: false}
+              - name: value
+                label: Category key
+                widget: string
+                hint: Choose a unique key. To rename a category, edit only its display name.
+                pattern: ['^(?!all$)[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and single hyphens. The key all is reserved.']
+
+  - name: pages
+    i18n: true
+    label: Pages
+    files:
+      - name: about
+        label: About
+        i18n: true
+        file: "about.{{locale}}.markdown"
+        format: frontmatter
+        fields:
+          - {name: layout, i18n: duplicate, widget: hidden, default: page}
+          - {name: permalink, i18n: duplicate, widget: hidden, default: /about/}
+          - {name: title, i18n: true, label: Title, widget: string}
+          - {name: body, i18n: true, label: Content, widget: richtext}
+      - name: contact
+        label: Contact
+        i18n: true
+        file: "contact.{{locale}}.markdown"
+        format: frontmatter
+        fields:
+          - {name: layout, i18n: duplicate, widget: hidden, default: page}
+          - {name: permalink, i18n: duplicate, widget: hidden, default: /contact/}
+          - {name: title, i18n: true, label: Title, widget: string}
+          - {name: email, i18n: duplicate, label: Booking email, widget: string, required: false, hint: Leave blank to use the site default.}
+          - {name: body, i18n: true, label: Content, widget: richtext}

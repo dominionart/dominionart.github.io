@@ -1,0 +1,77 @@
+<!doctype html>
+{% include language.html %}
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: ui.intro | escape }}">
+  {% if page.canonical %}
+    <link rel="canonical" href="{{ page.canonical | absolute_url }}">
+    {% for alternate in page.alternates %}
+      <link rel="alternate" hreflang="{{ alternate[0] }}" href="{{ alternate[1] | absolute_url }}">
+    {% endfor %}
+  {% endif %}
+  {% if page.detect_language %}
+    <script>
+      const languages = {{ page.links | jsonify }};
+      let preferred;
+      try { preferred = localStorage.getItem('afterlight-language'); } catch {}
+      const browserLanguage = navigator.languages.map(tag => tag.split('-')[0]).find(code => Object.hasOwn(languages, code));
+      const selected = Object.hasOwn(languages, preferred) ? preferred : browserLanguage || {{ locale | jsonify }};
+      location.replace({{ site.baseurl | jsonify }} + languages[selected] + location.search + location.hash);
+    </script>
+  {% endif %}
+  <script>
+    try {
+      if (localStorage.getItem('afterlight-appearance') === 'light') {
+        document.documentElement.dataset.appearance = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/theme.css' | relative_url }}">
+  {% feed_meta %}
+  <script defer src="{{ '/assets/theme.js' | relative_url }}"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="{{ home | relative_url }}" aria-label="{{ site.title | escape }}">
+        <span class="brand-name">{{ site.title | escape }}</span>
+        <img class="brand-logo" src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="556" height="137" hidden>
+      </a>
+      <nav aria-label="{{ ui.navigation }}">
+        <a href="{{ home | relative_url }}"{% if page.section_path == '/' %} aria-current="page"{% endif %}>{{ ui.work }}</a>
+        <a href="{{ home | append: 'about/' | relative_url }}"{% if page.section_path == '/about/' %} aria-current="page"{% endif %}>{{ ui.about }}</a>
+        <a class="contact-link" href="{{ home | append: 'contact/' | relative_url }}"{% if page.section_path == '/contact/' %} aria-current="page"{% endif %}>{{ ui.contact }}</a>
+        <details class="language-menu">
+          <summary aria-label="{{ ui.language }} · {{ locale | upcase }}">{{ locale | upcase }}</summary>
+          <div>
+            {% for language in site.data.languages.languages %}
+              {% assign code = language[0] %}
+              {% assign root = '/' | append: code | append: '/' %}
+              <a lang="{{ code }}" data-language="{{ code }}" href="{{ page.links[code] | default: root | relative_url }}"{% if code == locale %} aria-current="true"{% endif %}>{{ language[1] }}</a>
+            {% endfor %}
+          </div>
+        </details>
+        <button class="appearance-toggle" type="button" aria-label="{{ ui.light }}" aria-pressed="false" title="{{ ui.light }}" hidden>
+          <span aria-hidden="true">☀</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">{{ content }}</main>
+  <footer class="shell footer">
+    <span>{{ site.title | escape }}</span>
+    <div class="footer-links">
+      {% for social in site.data.social %}
+        <a class="footer-social" href="{{ social.url | escape }}" aria-label="{{ social.name | escape }}">
+          {% include social-icon.html icon=social.icon %}
+        </a>
+      {% endfor %}
+    </div>
+    <a class="footer-contact" href="{{ home | append: 'contact/' | relative_url }}">{{ ui.contact }}</a>
+  </footer>
+  {% include viewer.html %}
+</body>
+</html>
