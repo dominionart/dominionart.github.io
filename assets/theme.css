@@ -173,6 +173,8 @@ time { color: var(--muted); font-size: .73rem; letter-spacing: .08em; text-trans
 .prose figure { margin: 2rem 0; }
 .prose figcaption { color: var(--muted); font-size: .9rem; margin-top: .55rem; }
 .prose a { color: var(--accent); }
+.contact-social a { color: #a9d8ff; }
+:root[data-appearance="light"] .contact-social a { color: #28618b; }
 .prose h2 { font: 400 1.65rem/1.2 var(--serif); margin-top: 1.65em; }
 .prose pre { overflow: auto; }
 .inline-photo { display: inline-block; vertical-align: middle; padding: 0; border: 0; background: transparent; max-width: 100%; cursor: zoom-in; }

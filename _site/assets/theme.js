@@ -57,8 +57,49 @@ let slides = [];
 let index = 0;
 let trigger;
 let touchStart;
+const mobileViewer = matchMedia('(hover: none) and (pointer: coarse)');
+
+let photoExpanded = false;
+let videoPlaying = false;
+
+function renderedMediaWidth(media, width, height) {
+  const bounds = media.getBoundingClientRect();
+  return Math.min(bounds.width, bounds.height * width / height);
+}
+
+function updateMediaLayout() {
+  viewer.classList.remove('media-expanded');
+  if (!viewer.open || !mobileViewer.matches) return;
+  const isPhoto = !image.hidden;
+  if (isPhoto ? !photoExpanded || !image.complete : !videoPlaying) return;
+
+  const media = isPhoto ? image : video;
+  const width = isPhoto ? image.naturalWidth : video.videoWidth;
+  const height = isPhoto ? image.naturalHeight : video.videoHeight;
+  if (!width || !height) return;
+
+  // Measure both layouts synchronously so the trial layout never paints.
+  const normalWidth = renderedMediaWidth(media, width, height);
+  viewer.classList.add('media-expanded');
+  const expandedWidth = renderedMediaWidth(media, width, height);
+  if (expandedWidth <= normalWidth + 0.5) viewer.classList.remove('media-expanded');
+}
+
+function photoOffset(clientX, clientY) {
+  if (image.hidden || !image.naturalWidth) return null;
+  // Object-fit can leave empty space around the photo.
+  const bounds = image.getBoundingClientRect();
+  const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  const x = clientX - (bounds.left + bounds.width / 2);
+  const y = clientY - (bounds.top + bounds.height / 2);
+  if (Math.abs(x) > image.naturalWidth * scale / 2 ||
+      Math.abs(y) > image.naturalHeight * scale / 2) return null;
+  return x;
+}
 
 function stopVideo() {
+  videoPlaying = false;
+  viewer.classList.remove('media-expanded');
   videoStatus.hidden = true;
   video.controls = false;
   if (!video.hasAttribute('src')) return;
@@ -74,6 +115,7 @@ function showSlide() {
   image.hidden = isVideo;
   video.hidden = !isVideo;
   if (isVideo) {
+    photoExpanded = false;
     video.poster = slide.poster || '';
     video.setAttribute('aria-label', slide.alt || viewer.dataset.video);
     videoStatus.textContent = viewer.dataset.loading;
@@ -94,6 +136,7 @@ function showSlide() {
   caption.textContent = slide.caption || slide.alt;
   position.textContent = slides.length > 1 ? `${index + 1} / ${slides.length}` : '';
   previous.hidden = next.hidden = slides.length < 2;
+  updateMediaLayout();
 }
 
 function openViewer(items, heading, opener) {
@@ -150,6 +193,19 @@ if (typeof viewer.showModal === 'function') {
   close.addEventListener('click', () => viewer.close());
   previous.addEventListener('click', () => moveSlide(-1));
   next.addEventListener('click', () => moveSlide(1));
+  video.addEventListener('playing', () => {
+    if (viewer.open && !video.hidden && !video.paused && !video.ended &&
+        video.readyState >= video.HAVE_FUTURE_DATA) {
+      videoPlaying = true;
+      updateMediaLayout();
+    }
+  });
+  for (const event of ['loadstart', 'waiting', 'pause', 'ended', 'emptied', 'error']) {
+    video.addEventListener(event, () => {
+      videoPlaying = false;
+      if (!video.hidden) updateMediaLayout();
+    });
+  }
   video.addEventListener('canplay', () => {
     if (video.readyState < video.HAVE_FUTURE_DATA) return;
     video.controls = true;
@@ -161,22 +217,19 @@ if (typeof viewer.showModal === 'function') {
     videoStatus.textContent = viewer.dataset.error;
     videoStatus.hidden = false;
   });
+  image.addEventListener('load', updateMediaLayout);
+  video.addEventListener('resize', updateMediaLayout);
+  window.addEventListener('resize', updateMediaLayout);
+  mobileViewer.addEventListener('change', updateMediaLayout);
   image.addEventListener('click', event => {
-    if (slides.length < 2 || event.pointerType === 'touch' || !image.naturalWidth) return;
-
-    // The image element fills the stage, but object-fit can leave empty space.
-    const bounds = image.getBoundingClientRect();
-    const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
-    const x = event.clientX - (bounds.left + bounds.width / 2);
-    const y = event.clientY - (bounds.top + bounds.height / 2);
-    if (Math.abs(x) > image.naturalWidth * scale / 2 ||
-        Math.abs(y) > image.naturalHeight * scale / 2) return;
-
-    moveSlide(x < 0 ? -1 : 1);
+    if (slides.length < 2 || event.pointerType === 'touch') return;
+    const x = photoOffset(event.clientX, event.clientY);
+    if (x !== null) moveSlide(x < 0 ? -1 : 1);
   });
 
   viewer.addEventListener('close', () => {
     stopVideo();
+    photoExpanded = false;
     document.documentElement.classList.remove('viewer-open');
     touchStart = undefined;
     trigger?.focus({ preventScroll: true });
@@ -189,7 +242,11 @@ if (typeof viewer.showModal === 'function') {
   });
   stage.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button, video')) {
-      touchStart = { x: event.clientX, y: event.clientY };
+      touchStart = {
+        x: event.clientX,
+        y: event.clientY,
+        onPhoto: event.target === image && photoOffset(event.clientX, event.clientY) !== null
+      };
       stage.setPointerCapture(event.pointerId);
     }
   });
@@ -197,7 +254,13 @@ if (typeof viewer.showModal === 'function') {
     if (!touchStart || !event.isPrimary) return;
     const dx = event.clientX - touchStart.x;
     const dy = event.clientY - touchStart.y;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) moveSlide(dx > 0 ? -1 : 1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      moveSlide(dx > 0 ? -1 : 1);
+    } else if (mobileViewer.matches && touchStart.onPhoto && Math.hypot(dx, dy) < 10) {
+      photoExpanded = !viewer.classList.contains('media-expanded');
+      updateMediaLayout();
+      photoExpanded = viewer.classList.contains('media-expanded');
+    }
     touchStart = undefined;
   });
   stage.addEventListener('pointercancel', () => { touchStart = undefined; });

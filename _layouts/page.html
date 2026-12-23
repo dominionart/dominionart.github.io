@@ -13,9 +13,6 @@ layout: default
           <li><a href="{{ social.url | escape }}">{{ social.name | escape }}</a></li>
         {% endfor %}
       </ul>
-      {% if site.booking_email_placeholder and email == site.booking_email %}
-        <p><em>{{ ui.placeholder }}</em></p>
-      {% endif %}
     {% endif %}
     {% if page.section_path == '/about/' %}
       {% assign portrait_path = '/assets/self-portrait.jpeg' %}

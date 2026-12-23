@@ -42,7 +42,7 @@ Manage categories in **Settings → Categories** in Sveltia or edit the `items` 
 
 To rename a category, change only its display name. Reassign posts before deleting a key. Posts without a section use `journal`. If their key is removed, posts still appear under All. The post's own `label` controls its thumbnail badge.
 
-Set `booking_email` to your address and `booking_email_placeholder` to `false` in `_config.yml` to finalize the Contact page.
+Set `booking_email` to your address in `_config.yml` to finalize the Contact page.
 
 ## Editing in Sveltia CMS
 

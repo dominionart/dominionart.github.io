@@ -25,6 +25,5 @@ loading: Loading video…
 error: Video could not be loaded.
 view_photo: View photo
 booking: For bookings, availability, and creative collaborations, email
-placeholder: Sample booking address. Replace it with your own before publishing.
 fallback: 'Original language:'
 months: [January, February, March, April, May, June, July, August, September, October, November, December]

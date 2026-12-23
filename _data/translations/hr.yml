@@ -25,6 +25,5 @@ loading: Učitavanje videozapisa…
 error: Videozapis se nije mogao učitati.
 view_photo: Prikaži fotografiju
 booking: Za rezervacije, slobodne termine i kreativnu suradnju pišite na
-placeholder: Ovo je ogledna adresa. Prije objave zamijenite je vlastitom adresom.
 fallback: 'Jezik izvornika:'
 months: [siječnja, veljače, ožujka, travnja, svibnja, lipnja, srpnja, kolovoza, rujna, listopada, studenoga, prosinca]
