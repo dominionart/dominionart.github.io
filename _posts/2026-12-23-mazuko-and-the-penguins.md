@@ -3,9 +3,10 @@ title: Mazuko and the Penguins
 date: 2026-12-23 07:22:18 +0100
 section: journal
 cover: assets/photos/cat.jpg
+portfolio_hidden: false
 ---
 
-{% include photo.html src="assets/photos/cat.jpg" alt="Mazuko the cat" %}
+{% include photo.html src="assets/photos/cat.jpg" alt="Mazuko the empress" caption="" %}
 
 I definitely caught a cold, judging by the barbed wire sensation in my throat... So I crawled into my warm bed and started watching Netflix.
 
