@@ -33,7 +33,13 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {name: title, i18n: true, label: Title, widget: string}
-      - {name: date, i18n: duplicate, label: Publication date, widget: datetime, default: "{{now}}", required: false}
+      - name: date
+        i18n: duplicate
+        label: Publication date
+        widget: datetime
+        default: "{{now}}"
+        input_timezone: Europe/Zagreb
+        required: false
       - name: section
         label: Category
         i18n: duplicate
