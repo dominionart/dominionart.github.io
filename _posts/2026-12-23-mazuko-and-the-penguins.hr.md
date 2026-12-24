@@ -2,7 +2,10 @@
 title: Mazuko i pingvini
 date: 2026-12-23 07:22:18 +0100
 section: journal
+cover: assets/photos/cat.jpg
+portfolio_hidden: false
 ---
+
 
 {% include photo.html src="assets/photos/cat.jpg" alt="Mačka Mazuko" %}
 
