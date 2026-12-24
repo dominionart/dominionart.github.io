@@ -7,7 +7,7 @@ backend:
 
 site_url: https://dominionart.github.io
 app_title: DominionArt
-publish_mode: editorial_workflow
+publish_mode: simple
 output:
   omit_empty_optional_fields: true
 media_folder: assets/photos

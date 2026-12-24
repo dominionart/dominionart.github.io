@@ -46,7 +46,7 @@ Set `booking_email` to your address in `_config.yml` to finalize the Contact pag
 
 ## Editing in Sveltia CMS
 
-Open `/admin/` in a browser. For local editing, run `bundle exec jekyll serve`, visit `http://localhost:4000/admin/` in Chrome or Edge, choose **Work with Local Repository**, and select the project root. Local saves write files on disk. Use GitHub sign-in for the online draft and publishing workflow.
+Open `/admin/` in a browser. For local editing, run `bundle exec jekyll serve`, visit `http://localhost:4000/admin/` in Chrome or Edge, choose **Work with Local Repository**, and select the project root. Local saves write files on disk. Use GitHub sign-in to publish online.
 
 Choose **English originals** or **Croatian originals** to create or edit an entry. Pick a category and set the publication date. For a written article use the Article field and leave the slideshow lists empty. **Insert → Captioned photo** uses the site's CDN-aware photo include. **Pages** contains About and Contact. The optional booking email on Contact overrides the site default.
 
@@ -71,14 +71,14 @@ npx wrangler secret put UPLOAD_SECRET
 ```
 
 5. Copy the HTTPS Worker URL printed by Wrangler into the existing `upload_auth_url` setting in `_config.yml`, e.g. `upload_auth_url: "https://afterlight-upload-auth.your-account.workers.dev"`. Only the URL belongs there. Keep all secrets out of the site, GitHub and the browser code. Publish the site and reload `/admin/`. Clear the setting to return to the original picker.
-6. Verify with a small draft. Upload a photo and a short MP4, select a poster, add alt text, reorder, save and reopen. Check that the draft contains `/assets/photos/…` and `/assets/videos/…`. An authorization network error usually means the Worker URL or editor origin is incorrect. A 503 indicates missing configuration or a short passphrase.
+6. Verify with a small entry in a local editing session or on a test site. Upload a photo and a short MP4, select a poster, add alt text, reorder, save and reopen. Check that the entry contains `/assets/photos/…` and `/assets/videos/…`. An authorization network error usually means the Worker URL or editor origin is incorrect. A 503 indicates missing configuration or a short passphrase.
 
 For local integration testing use a separate Worker with `EDITOR_ORIGIN` matching the local Jekyll origin, and set both the public delivery URL and Worker URL in a local Jekyll override. To run the Worker unit tests from the project root use `node --test _workers/upload-auth/worker.test.mjs` with Node 22.16 or newer.
 
 #### Editing
 
 - **Slideshow** accepts a batch of photos and videos dropped together or chosen from a file picker. **Photo collection** accepts stills. Use one list. The first upload after a page load prompts for the upload passphrase, held in memory until reload. Reload the tab after signing out on a shared device.
-- Uploads run in selection order. A failure pauses the queue. Choose **Retry** or **Skip file**. Let the queue finish before saving or leaving. Removing a slide or discarding a draft does not delete uploaded files.
+- Uploads run in selection order. A failure pauses the queue. Choose **Retry** or **Skip file**. Let the queue finish before saving or leaving. Removing a slide or leaving without saving does not delete uploaded files.
 - Drag the ☰ handle or use the up and down buttons. Add alternative text and an optional caption. Upload a still for each video poster. For broad playback support use H.264 MP4. Files are uploaded as supplied, without transcoding.
 - Use **Article cover** for a written post. In the rich text editor choose **Insert → Captioned photo** and drop a photo into the block. The ordinary Markdown image button still uses Sveltia’s standard picker.
 - The upload UI lives in `admin/components/uploads.js`. The ImageKit adapter in `admin/providers/imagekit.js` returns the delivery URL. The editor converts it to a portable path on save. Sveltia's custom fields use a local Immutable.js 5.2.1 module (MIT) via the import map in `admin/index.html`. Check the mapped version when upgrading Sveltia.
@@ -90,7 +90,7 @@ For local integration testing use a separate Worker with `EDITOR_ORIGIN` matchin
 3. In **/admin/** open a post and choose **Slideshow → Add Slideshow**. Select **photo** or **video** to match the file. Choose **Browse → Open ImageKit**, sign in to the correct ImageKit account, and upload or select a file. Choose **Insert**. Use the `photos/` and `videos/` folders under the delivery root. Use browser-compatible video such as H.264 MP4.
 4. Describe each item in **Alternative text** and optionally add a visible **Caption**. For video, select a still image in **Video poster**. The first slide supplies the grid thumbnail. A video without a poster uses the article cover if available.
 5. Keep one item for a standalone post, or add more and drag them or use the up/down arrows to reorder. Existing **Photo collection** entries work the same way for stills. Use only one list per post. Edit order and files in the original language and translate the text separately.
-6. Save a draft, reopen it to check the previews, then publish. ImageKit uploads happen immediately. Discarding a draft or removing a slide leaves the remote file in place.
+6. Check your previews before saving. Saving online publishes the entry. ImageKit uploads happen immediately, and removing a slide leaves the remote file in place.
 
 The [ImageKit widget](https://sveltiacms.app/docs/media/imagekit) uses each editor’s ImageKit session. Give editors upload access and allow third-party cookies for the widget if sign-in fails. The original picker needs no API keys. GitHub sign-in remains separate.
 
@@ -105,7 +105,7 @@ For the **Sign In with GitHub** button, deploy the [Sveltia CMS Authenticator](h
 1. Register a GitHub App with the Worker URL followed by `/callback` as its redirect URI. Grant read/write access to Contents and Pull requests. Install it on this repository.
 2. In the Worker dashboard under **Settings → Runtime variables and secrets**, set `GITHUB_CLIENT_ID`, store `GITHUB_CLIENT_SECRET` as a secret, and set `ALLOWED_DOMAINS` to `dominionart.github.io` (or the hostname serving the editor).
 3. Uncomment `backend.base_url` in `admin/config.yml` and replace the example with the Worker origin, without `/callback`. Deploy the site. Keep credentials out of the public files.
-4. Sign in with an account that can write to the repository. Saving drafts uses branches and pull requests. Publishing merges into `main`, triggering the existing Pages workflow. Drafts in a public repository are publicly readable.
+4. Sign in with an account that can write to the repository. Saving online commits directly to `main`, triggering the existing Pages workflow. Check your changes before saving.
 
 The local editor distribution in `admin/sveltia/` comes from `@sveltia/cms` 5.15.0 (MIT). For upgrades, copy the package's browser build from `dist/` and its license. Rename the `_shared-module` prefix to `shared-module` in filenames and JS imports so Jekyll copies every chunk. Verify with `diff -qr admin _site/admin` after building.
 
@@ -114,7 +114,7 @@ The local editor distribution in `admin/sveltia/` comes from `@sveltia/cms` 5.15
 Start Jekyll with `bundle exec jekyll serve`. Restart any server that predates the language generator. The GitHub Actions build runs the same generator in `_plugins/languages.rb`. Use the repository's Actions deployment since the generator needs Jekyll plugins enabled.
 
 - Open `/en/` or `/hr/` to choose a language explicitly. The root uses the saved choice, then browser preferences, then English. Existing article URLs continue to work.
-- In Sveltia, choose **English originals** or **Croatian originals** according to the language you are writing in. Open an existing post in its original collection to add a translation. Use the language control above the editor to enable the other language and edit it. Publishing just the original makes it available on both sides. A draft translation stays on its work branch until publication.
+- In Sveltia, choose **English originals** or **Croatian originals** according to the language you are writing in. Open an existing post in its original collection to add a translation. Use the language control above the editor to enable the other language and edit it. Publishing just the original makes it available on both sides.
 - Use **Pages** for About and Contact. Under **Settings → Categories**, edit the English and Croatian display names. Keep the category key stable. Empty Croatian labels use the English name.
 - English originals live in `_posts/`. Croatian originals live in `hr/_posts/`. Sveltia creates the latter folder when needed. A translation sits beside the original, e.g. `2026-12-11-nosferatu.hr.md` or `2026-12-11-zagreb.en.md`. Keep the original date and filename stem. The filename stem after the date must be unique across both collections and cannot be `about` or `contact`.
 - One original and its translations share the article URL suffix, date, category, visibility, cover, gallery order and file paths. Edit the media list in the original pane. Translate each slide's captions and alt text. An untranslated article uses the original content and canonical URL. Only actual language versions are advertised as search alternates.
@@ -138,8 +138,8 @@ The CMS already has the translation controls. This workflow generates editable s
 1. Open `/admin/` and sign in. For a first test, open **English originals → Nosferatu**. Open the language menu above the form and enable Croatian. Choose English as source and Croatian as target. For a Croatian original, open **Croatian originals** and reverse the languages.
 2. In the **target** pane, click the translation icon next to the three-dot menu on **Title**. Choose **Google Cloud Translation** and paste the restricted key when prompted. Sveltia stores it locally in that browser. Repeat setup on a different device or browser profile. You can also manage the key and preferred service in Sveltia settings. The selected text is sent to Google.
 3. Check that the title is translated into the intended language. Use the pane-level translation button to fill empty fields. A field-level action can replace existing text, so use it only when you want to regenerate that particular field. [Sveltia translation controls](https://sveltiacms.app/docs/integrations/ai/translation)
-4. Review the title, summary, article, slide captions and alt text. Check Croatian grammar, names, quotes and film titles. Inspect captioned photo blocks and links in Markdown view for damaged Liquid tags or changed paths. Verify that media, category keys and dates still match. Use a draft to test before publishing.
-5. Save the draft. With GitHub editorial workflow the live site continues serving the published version. After review, mark the draft ready and publish. Wait for the Pages build, then check both language URLs, the article switcher, the gallery and the category listing. A local-repository session writes to local files and requires a separate Git commit and push.
+4. Review the title, summary, article, slide captions and alt text. Check Croatian grammar, names, quotes and film titles. Inspect captioned photo blocks and links in Markdown view for damaged Liquid tags or changed paths. Verify that media, category keys and dates still match.
+5. Save the reviewed translation to publish it. Wait for the Pages build, then check both language URLs, the article switcher, the gallery and the category listing. A local-repository session writes to local files and requires a separate Git commit and push.
 6. If the original changes later, open the translated fields and revise the affected parts manually or retranslate those fields individually. This setup does not monitor edits or automatically publish machine translations.
 
 ### Troubleshooting
