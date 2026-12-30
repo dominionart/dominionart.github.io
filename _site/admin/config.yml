@@ -1,11 +1,11 @@
 backend:
   name: github
-  repo: dominionart/dominionart.github.io
+  repo: dominionart/dominionart.com
   branch: main
   # For GitHub App sign-in, set this to the deployed Authenticator Worker URL.
   # base_url: https://your-worker.your-subdomain.workers.dev
 
-site_url: https://dominionart.github.io
+site_url: https://dominionart.com
 app_title: DominionArt
 publish_mode: editorial_workflow
 output:

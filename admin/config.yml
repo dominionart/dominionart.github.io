@@ -1,11 +1,11 @@
 backend:
   name: github
-  repo: dominionart/dominionart.github.io
+  repo: dominionart/dominionart.com
   branch: main
   # For GitHub App sign-in, set this to the deployed Authenticator Worker URL.
   # base_url: https://your-worker.your-subdomain.workers.dev
 
-site_url: https://dominionart.github.io
+site_url: https://dominionart.com
 app_title: DominionArt
 publish_mode: simple
 output:
@@ -61,6 +61,13 @@ collections:
         required: false
         editor_components: [photo, image, code-block]
         hint: For a written article, leave both slideshow lists empty.
+      - name: gallery_grid
+        label: Open slideshow with a thumbnail grid
+        widget: boolean
+        i18n: duplicate
+        default: true
+        required: false
+        hint: Turn off to start on the first slide. Applies to collections of two or more items.
       - name: media
         label: Slideshow
         widget: list
@@ -75,7 +82,7 @@ collections:
           - {name: type, i18n: duplicate, label: Type, widget: select, options: [photo, video], default: photo}
           - {name: src, i18n: duplicate, label: Photo or video, widget: file, accept: "image/*,video/*", hint: "Match Type to the selected file. Upload to photos/ or videos/."}
           - {name: poster, i18n: duplicate, label: Video poster, widget: image, required: false}
-          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
           - {name: caption, i18n: true, label: Caption, widget: text, required: false}
       - name: photos
         label: Photo collection
@@ -89,7 +96,7 @@ collections:
         summary: "{{fields.alt}}"
         fields:
           - {name: src, i18n: duplicate, label: Photo, widget: image}
-          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
           - {name: caption, i18n: true, label: Caption, widget: text, required: false}
       - {name: portfolio_hidden, i18n: duplicate, label: Hide from portfolio, widget: boolean, default: false, required: false}
 

@@ -1,4 +1,4 @@
 <figure>
-  <img src="{% include media-url.html src=include.src %}" alt="{{ include.alt | escape }}" loading="lazy">
+  <img src="{% include media-url.html src=include.src %}" alt="{{ include.alt | strip | default: page.title | escape }}" loading="lazy">
   {% if include.caption and include.caption != empty %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
 </figure>

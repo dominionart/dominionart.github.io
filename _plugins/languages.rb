@@ -65,7 +65,7 @@ class PortfolioLanguages < Jekyll::Generator
                   'permalink' => paths[code], 'section_path' => path)
       if layout == 'post'
         data['date'] = source.date
-        %w[section cover portfolio_hidden].each { |key| data[key] = source.data[key] }
+        %w[section cover portfolio_hidden gallery_grid].each { |key| data[key] = source.data[key] }
         %w[media photos].each do |key|
           next unless source.data[key]
 

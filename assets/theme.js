@@ -43,6 +43,8 @@ appearanceToggle.addEventListener('click', () => {
 
 const viewer = document.querySelector('.viewer');
 const stage = viewer.querySelector('.viewer-stage');
+const grid = viewer.querySelector('.viewer-grid');
+const details = viewer.querySelector('.viewer-details');
 const image = viewer.querySelector('.viewer-image');
 const video = viewer.querySelector('.viewer-video');
 const videoStatus = viewer.querySelector('.viewer-video-status');
@@ -69,7 +71,7 @@ function renderedMediaWidth(media, width, height) {
 
 function updateMediaLayout() {
   viewer.classList.remove('media-expanded');
-  if (!viewer.open || !mobileViewer.matches) return;
+  if (!viewer.open || !grid.hidden || !mobileViewer.matches) return;
   const isPhoto = !image.hidden;
   if (isPhoto ? !photoExpanded || !image.complete : !videoPlaying) return;
 
@@ -115,7 +117,6 @@ function showSlide() {
   image.hidden = isVideo;
   video.hidden = !isVideo;
   if (isVideo) {
-    photoExpanded = false;
     video.poster = slide.poster || '';
     video.setAttribute('aria-label', slide.alt || viewer.dataset.video);
     videoStatus.textContent = viewer.dataset.loading;
@@ -139,13 +140,56 @@ function showSlide() {
   updateMediaLayout();
 }
 
+function openSlide(selected) {
+  index = selected;
+  grid.hidden = true;
+  stage.hidden = details.hidden = false;
+  showSlide();
+}
+
+function showGrid() {
+  stage.hidden = details.hidden = true;
+  grid.hidden = false;
+  grid.style.setProperty('--items', slides.length);
+  grid.replaceChildren();
+  slides.forEach((slide, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const isVideo = slide.type === 'video';
+    const label = isVideo ? viewer.dataset.video : viewer.dataset.photo;
+    button.setAttribute('aria-label', label + ' ' + (i + 1) + ' / ' + slides.length + ' · ' + slide.alt);
+    const src = isVideo ? slide.poster : slide.src;
+    if (src) {
+      const thumbnail = document.createElement('img');
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.src = src;
+      button.append(thumbnail);
+    }
+    if (isVideo) {
+      const mark = document.createElement('span');
+      mark.className = 'play-mark';
+      mark.textContent = '▶';
+      button.append(mark);
+    }
+    button.addEventListener('click', () => {
+      openSlide(i);
+      close.focus({ preventScroll: true });
+    });
+    grid.append(button);
+  });
+  grid.scrollTop = 0;
+}
+
 function openViewer(items, heading, opener) {
+  photoExpanded = mobileViewer.matches;
   slides = items;
-  index = 0;
   trigger = opener;
   title.textContent = heading;
+  const useGrid = opener.hasAttribute('data-grid') && items.length > 1;
+  if (useGrid) showGrid();
   viewer.showModal();
-  showSlide();
+  if (!useGrid) openSlide(0);
   document.documentElement.classList.add('viewer-open');
 }
 
@@ -229,13 +273,15 @@ if (typeof viewer.showModal === 'function') {
 
   viewer.addEventListener('close', () => {
     stopVideo();
+    grid.hidden = true;
+    grid.replaceChildren();
     photoExpanded = false;
     document.documentElement.classList.remove('viewer-open');
     touchStart = undefined;
     trigger?.focus({ preventScroll: true });
   });
   viewer.addEventListener('keydown', event => {
-    if (event.target !== video && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    if (grid.hidden && event.target !== video && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
       event.preventDefault();
       moveSlide(event.key === 'ArrowLeft' ? -1 : 1);
     }
