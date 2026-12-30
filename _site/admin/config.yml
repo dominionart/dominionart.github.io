@@ -7,7 +7,7 @@ backend:
 
 site_url: https://dominionart.com
 app_title: DominionArt
-publish_mode: editorial_workflow
+publish_mode: simple
 output:
   omit_empty_optional_fields: true
 media_folder: assets/photos
@@ -33,7 +33,13 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {name: title, i18n: true, label: Title, widget: string}
-      - {name: date, i18n: duplicate, label: Publication date, widget: datetime, default: "{{now}}", required: false}
+      - name: date
+        i18n: duplicate
+        label: Publication date
+        widget: datetime
+        default: "{{now}}"
+        input_timezone: Europe/Zagreb
+        required: false
       - name: section
         label: Category
         i18n: duplicate
@@ -55,6 +61,13 @@ collections:
         required: false
         editor_components: [photo, image, code-block]
         hint: For a written article, leave both slideshow lists empty.
+      - name: gallery_grid
+        label: Open slideshow with a thumbnail grid
+        widget: boolean
+        i18n: duplicate
+        default: true
+        required: false
+        hint: Turn off to start on the first slide. Applies to collections of two or more items.
       - name: media
         label: Slideshow
         widget: list
@@ -69,7 +82,7 @@ collections:
           - {name: type, i18n: duplicate, label: Type, widget: select, options: [photo, video], default: photo}
           - {name: src, i18n: duplicate, label: Photo or video, widget: file, accept: "image/*,video/*", hint: "Match Type to the selected file. Upload to photos/ or videos/."}
           - {name: poster, i18n: duplicate, label: Video poster, widget: image, required: false}
-          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
           - {name: caption, i18n: true, label: Caption, widget: text, required: false}
       - name: photos
         label: Photo collection
@@ -83,7 +96,7 @@ collections:
         summary: "{{fields.alt}}"
         fields:
           - {name: src, i18n: duplicate, label: Photo, widget: image}
-          - {name: alt, i18n: true, label: Alternative text, widget: string}
+          - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
           - {name: caption, i18n: true, label: Caption, widget: text, required: false}
       - {name: portfolio_hidden, i18n: duplicate, label: Hide from portfolio, widget: boolean, default: false, required: false}
 

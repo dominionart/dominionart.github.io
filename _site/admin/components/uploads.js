@@ -1,4 +1,4 @@
-const { createElement: h, useState, useRef, useEffect, useImperativeHandle, forwardRef } = CMS.React;
+const { createElement: h, useState, useRef, useEffect } = CMS.React;
 const images = 'image/jpeg,image/png,image/webp,image/gif,image/avif';
 const videos = 'video/mp4,video/webm,video/quicktime';
 const button = (text, onClick, disabled = false, title) => h('button', { type: 'button', onClick, disabled, title, 'aria-label': title }, text);
@@ -103,7 +103,7 @@ export function registerUploads(upload) {
   CMS.registerFieldType('direct_image', props =>
     h(ImageInput, { ...props, label: 'Drop or choose an image' }));
 
-  const Gallery = forwardRef(function Gallery({ value, field, entry, onChange, pickFile }, ref) {
+  function Gallery({ value, field, entry, onChange, pickFile }) {
     const name = field.get('name');
     const mixed = name === 'media';
     const original = entry.get('collection') === 'croatian_posts' ? 'hr' : 'en';
@@ -134,15 +134,6 @@ export function registerUploads(upload) {
       next.splice(to, 0, ...next.splice(from, 1));
       commit(next);
     }
-    useImperativeHandle(ref, () => ({
-      isValid() {
-        if (!translated && current.current.some(item => !item.alt?.trim())) {
-          return { error: { message: 'Add alternative text for each slide.' } };
-        }
-        return true;
-      }
-    }), [translated]);
-
     if (other?.size && !slides.length) {
       return h('p', null, mixed ? 'This post uses Photo collection.' : 'This post uses Slideshow.');
     }
@@ -175,13 +166,13 @@ export function registerUploads(upload) {
           button('↓', () => move(i, i + 1), i === slides.length - 1, 'Move slide down'),
           button('Remove', () => commit(slides.filter((_, n) => n !== i)))),
         video ? h('video', { controls: true, preload: 'none', src: slide.src, poster: slide.poster }) :
-          h('img', { src: slide.src, alt: slide.alt || '', loading: 'lazy' }),
+          h('img', { src: slide.src, alt: slide.alt?.trim() || entry.getIn(['data', 'title']) || '', loading: 'lazy' }),
         video && !translated && h(ImageInput, {
           value: slide.poster, onChange: poster => patch(i, { poster }), pickFile, label: 'Drop or choose a video poster'
         }),
-        text('alt', 'Alternative text'), text('caption', 'Caption'));
+        text('alt', 'Alternative text (defaults to article title)'), text('caption', 'Caption'));
       })
     );
-  });
+  }
   CMS.registerFieldType('direct_gallery', Gallery);
 }

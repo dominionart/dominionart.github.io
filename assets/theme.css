@@ -196,6 +196,16 @@ time { color: var(--muted); font-size: .73rem; letter-spacing: .08em; text-trans
   color: #f1f1f1;
 }
 .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] .viewer-grid { animation: grid-in 160ms ease-out; }
+  .viewer[open] .viewer-image.reveal { animation: photo-in 180ms ease-out; }
+}
+@keyframes grid-in {
+  from { opacity: 0; transform: translateY(5px); }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(.98); }
+}
 .viewer-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .viewer-header h2 { font: 400 clamp(1.1rem, 3vw, 1.6rem)/1.1 var(--serif); margin: 0 .4rem; }
 .viewer-button { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 auto; border: 1px solid #ffffff50; border-radius: 50%; color: inherit; background: #222222ed; font: 1.8rem/1 system-ui, sans-serif; padding: 0 0 .12em; }

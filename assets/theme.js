@@ -111,6 +111,8 @@ function stopVideo() {
 }
 
 function showSlide() {
+  image.classList.remove('reveal');
+  image.onload = null;
   const slide = slides[index];
   const isVideo = slide.type === 'video';
   stopVideo();
@@ -145,6 +147,12 @@ function openSlide(selected) {
   grid.hidden = true;
   stage.hidden = details.hidden = false;
   showSlide();
+  if (!image.hidden) {
+    // Animate the opening photo once it is ready, including cached images.
+    const reveal = () => image.classList.add('reveal');
+    if (image.complete && image.naturalWidth) reveal();
+    else image.onload = reveal;
+  }
 }
 
 function showGrid() {
@@ -234,7 +242,28 @@ if (typeof viewer.showModal === 'function') {
     });
   });
 
-  close.addEventListener('click', () => viewer.close());
+  let closing = false;
+  function closeViewer() {
+    if (closing) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !viewer.animate) {
+      viewer.close();
+      return;
+    }
+    closing = true;
+    const fade = viewer.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 120, easing: 'ease-in'
+    });
+    const finishClose = () => {
+      viewer.close();
+      closing = false;
+    };
+    fade.finished.then(finishClose, finishClose);
+  }
+  close.addEventListener('click', closeViewer);
+  viewer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeViewer();
+  });
   previous.addEventListener('click', () => moveSlide(-1));
   next.addEventListener('click', () => moveSlide(1));
   video.addEventListener('playing', () => {
@@ -272,6 +301,8 @@ if (typeof viewer.showModal === 'function') {
   });
 
   viewer.addEventListener('close', () => {
+    image.onload = null;
+    image.removeAttribute('src');
     stopVideo();
     grid.hidden = true;
     grid.replaceChildren();

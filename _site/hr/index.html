@@ -93,9 +93,15 @@
           
             
             
+          
+            
+            
               <button type="button" data-filter="fashion" aria-pressed="false">Moda</button>
               
         
+          
+            
+            
           
             
             
@@ -115,10 +121,10 @@
             
             
           
-        
+            
+            
           
-            
-            
+        
           
             
             
@@ -136,10 +142,45 @@
       
       
       
-      <article lang="en" class="card" data-kind="concerts">
-        <a class="card-link" href="/hr/johnny-be-good/" data-gallery aria-haspopup="dialog">
+      <article lang="en" class="card" data-kind="journal">
+        <a class="card-link" href="/hr/london/" data-gallery data-grid aria-haspopup="dialog">
           <div class="card-image">
-            <img src="/assets/photos/2026_johnny1.jpg" alt="" >
+            <img src="/assets/photos/london1_KIpKjXs98.jpg" alt="London" >
+            <span class="card-type">Projekcija · 4</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="card-copy">
+              <time lang="hr" datetime="2026-12-24T09:04:00+01:00">24. prosinca 2026.</time>
+
+              <h3>London</h3>
+              <p></p>
+            </div>
+          </div>
+        </a>
+        
+          <template>
+            
+              <span data-src="/assets/photos/london1_KIpKjXs98.jpg" data-alt="London" data-caption=""></span>
+            
+              <span data-src="/assets/photos/london2_NX_1dsNDo.jpg" data-alt="London" data-caption=""></span>
+            
+              <span data-src="/assets/photos/london4_1EqTevMtl.jpg" data-alt="London" data-caption=""></span>
+            
+              <span data-src="/assets/photos/london3_NrXlHtNZ7.jpg" data-alt="London" data-caption=""></span>
+            
+          </template>
+        
+      </article>
+    
+      
+      
+      
+      
+      
+      
+      <article lang="en" class="card" data-kind="concerts">
+        <a class="card-link" href="/hr/johnny-be-good/" data-gallery data-grid aria-haspopup="dialog">
+          <div class="card-image">
+            <img src="/assets/photos/2026_johnny1.jpg" alt="Johnny at the concert" loading="lazy">
             <span class="card-type">Projekcija · 8</span>
             <span class="card-arrow" aria-hidden="true">↗</span>
             <div class="card-copy">
@@ -190,7 +231,7 @@ Johnny be good ;)"></span>
       <article lang="hr" class="card" data-kind="journal">
         <a class="card-link" href="/hr/mazuko-and-the-penguins/">
           <div class="card-image">
-            <img src="/assets/photos/cat.jpg" alt="" loading="lazy">
+            <img src="/assets/photos/cat.jpg" alt="Mazuko i pingvini" loading="lazy">
             <span class="card-type">Bilješke</span>
             <span class="card-arrow" aria-hidden="true">↗</span>
             <div class="card-copy">
@@ -213,21 +254,21 @@ Johnny be good ;)"></span>
       <article lang="en" class="card" data-kind="fashion">
         <a class="card-link" href="/hr/obey-your-master/" data-gallery aria-haspopup="dialog">
           <div class="card-image">
-            <img src="/assets/videos/video2-thumbnail.jpeg" alt="" loading="lazy">
+            <img src="/assets/videos/video2-thumbnail.jpeg" alt="Obey your master fashion video" loading="lazy">
             <span class="card-type">Video</span>
             <span class="card-arrow" aria-hidden="true">↗</span>
             <div class="card-copy">
               <time lang="hr" datetime="2026-12-23T07:10:32+01:00">23. prosinca 2026.</time>
 
               <h3>Obey your master</h3>
-              <p>Obey your master</p>
+              <p>...Obey your master</p>
             </div>
           </div>
         </a>
         
           <template>
             
-              <span data-src="/assets/videos/video2.mp4" data-alt="Obey your master fashion video" data-caption="Obey your master" data-type="video" data-poster="/assets/videos/video2-thumbnail.jpeg"></span>
+              <span data-src="/assets/videos/video2.mp4" data-alt="Obey your master fashion video" data-caption="...Obey your master" data-type="video" data-poster="/assets/videos/video2-thumbnail.jpeg"></span>
             
           </template>
         
@@ -240,9 +281,9 @@ Johnny be good ;)"></span>
       
       
       <article lang="en" class="card" data-kind="fashion">
-        <a class="card-link" href="/hr/to-know-her-is-to-see/" data-gallery aria-haspopup="dialog">
+        <a class="card-link" href="/hr/to-know-her-is-to-see/" data-gallery data-grid aria-haspopup="dialog">
           <div class="card-image">
-            <img src="/assets/photos/481663392_1194904905974361_6122753044948353033_n.jpg" alt="" loading="lazy">
+            <img src="/assets/photos/481663392_1194904905974361_6122753044948353033_n.jpg" alt="Fashion portrait of Sanny at Mint Room Studios" loading="lazy">
             <span class="card-type">Projekcija · 3</span>
             <span class="card-arrow" aria-hidden="true">↗</span>
             <div class="card-copy">
@@ -390,6 +431,7 @@ the veils of eternity
       </svg>
     </button>
   </header>
+  <div class="viewer-grid" hidden></div>
   <div class="viewer-stage">
     <img class="viewer-image" alt="" draggable="false">
     <video class="viewer-video" playsinline preload="auto" hidden></video>

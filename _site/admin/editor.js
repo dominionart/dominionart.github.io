@@ -20,7 +20,7 @@ CMS.registerEditorComponent({
   label: 'Captioned photo',
   fields: [
     { name: 'src', label: 'Photo', widget: uploader ? 'direct_image' : 'image' },
-    { name: 'alt', label: 'Alternative text', widget: 'string' },
+    { name: 'alt', label: 'Alternative text', widget: 'string', required: false },
     { name: 'caption', label: 'Caption', widget: 'string', required: false }
   ],
   pattern: /^{% include photo\.html src="([^"]*)" alt="([^"]*)"(?: caption="([^"]*)")? %}$/m,
