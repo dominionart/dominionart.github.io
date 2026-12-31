@@ -11,6 +11,7 @@ summary: |-
   Send me an angel
   Right now
   Right now
+cover: /assets/photos/snapgram.io_406356693371_MubJs-VUy.jpg?updatedAt=1798711425008
 gallery_grid: true
 media:
   - alt: ''
