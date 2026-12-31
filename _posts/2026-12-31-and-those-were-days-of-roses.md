@@ -1,5 +1,5 @@
 ---
-title: And those were days of roses
+title: Those were days of roses
 date: 2026-12-31T10:39:00+01:00
 summary: |-
   And those were days of roses
