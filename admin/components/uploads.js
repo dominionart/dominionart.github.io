@@ -105,10 +105,8 @@ export function registerUploads(upload) {
 
   function Gallery({ value, field, entry, onChange, pickFile }) {
     const name = field.get('name');
-    const mixed = name === 'media';
     const original = entry.get('collection') === 'croatian_posts' ? 'hr' : 'en';
     const translated = entry.hasIn(['i18n', original]);
-    const other = entry.getIn(['data', mixed ? 'photos' : 'media']);
     const source = entry.getIn(['i18n', original, 'data', name])?.toJS() || [];
     const items = Array.isArray(value) ? value : [];
     // The Jekyll language generator also pairs captions by source URL.
@@ -134,15 +132,11 @@ export function registerUploads(upload) {
       next.splice(to, 0, ...next.splice(from, 1));
       commit(next);
     }
-    if (other?.size && !slides.length) {
-      return h('p', null, mixed ? 'This post uses Photo collection.' : 'This post uses Slideshow.');
-    }
     return h('div', { className: 'upload-gallery' },
       !translated && h(Drop, {
-        multiple: true, mixed, pickFile, label: mixed ? 'Drop or choose photos and videos' : 'Drop or choose photos',
+        multiple: true, mixed: true, pickFile, label: 'Drop or choose photos and videos',
         insert(src, type) {
-          const slide = { src, alt: '', caption: '' };
-          if (mixed) slide.type = type;
+          const slide = { src, type, alt: '', caption: '' };
           commit([...current.current, slide]);
         }
       }),

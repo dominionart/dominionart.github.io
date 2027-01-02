@@ -97,7 +97,7 @@ def import_post(post, args):
             local = ROOT / "assets" / "photos" / name
             local.parent.mkdir(parents=True, exist_ok=True)
             local.write_bytes(data)
-        media.append({"src": f"/assets/photos/{name}", "alt": ""})
+        media.append({"type": "photo", "src": f"/assets/photos/{name}", "alt": ""})
 
     # JSON values are valid YAML front matter. Quote the caption as literal HTML
     # so markup and Liquid tags in an Instagram caption cannot run in Jekyll.
@@ -107,7 +107,7 @@ def import_post(post, args):
         "section": args.section,
         "summary": caption,
         "instagram_url": post["permalink"],
-        "photos": media,
+        "media": media,
     }
     front_matter = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}"
                               for key, value in metadata.items())

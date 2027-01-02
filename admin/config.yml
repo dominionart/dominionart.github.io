@@ -60,7 +60,7 @@ collections:
         widget: richtext
         required: false
         editor_components: [photo, image, code-block]
-        hint: For a written article, leave both slideshow lists empty.
+        hint: For a written article, leave Slideshow empty.
       - name: gallery_grid
         label: Open slideshow with a thumbnail grid
         widget: boolean
@@ -82,20 +82,6 @@ collections:
           - {name: type, i18n: duplicate, label: Type, widget: select, options: [photo, video], default: photo}
           - {name: src, i18n: duplicate, label: Photo or video, widget: file, accept: "image/*,video/*", hint: "Match Type to the selected file. Upload to photos/ or videos/."}
           - {name: poster, i18n: duplicate, label: Video poster, widget: image, required: false}
-          - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
-          - {name: caption, i18n: true, label: Caption, widget: text, required: false}
-      - name: photos
-        label: Photo collection
-        widget: list
-        i18n: true
-        required: false
-        collapsed: true
-        allow_reorder: true
-        thumbnail: src
-        hint: Drag to reorder photos. Leave this empty when using Slideshow.
-        summary: "{{fields.alt}}"
-        fields:
-          - {name: src, i18n: duplicate, label: Photo, widget: image}
           - {name: alt, i18n: true, label: Alternative text, widget: string, required: false, hint: Leave blank to use the article title.}
           - {name: caption, i18n: true, label: Caption, widget: text, required: false}
       - {name: portfolio_hidden, i18n: duplicate, label: Hide from portfolio, widget: boolean, default: false, required: false}

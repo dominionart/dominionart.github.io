@@ -2,20 +2,21 @@
 
 A Jekyll photo journal theme built into this site. Run `bundle install` and `bundle exec jekyll serve` to preview it locally.
 
-Add entries in `_posts`. A post with a `photos` list opens in the full-screen viewer from the journal. Use one item for a single photo or several for a collection.
+Add entries in `_posts`. A post with a `media` list opens in the full-screen viewer from the journal. Use one item for a single photo or several for a collection.
 
 ```yaml
 ---
 title: The quiet valley
 summary: Three views of the forest after dark.
-photos:
-  - src: /assets/photos/valley.jpg
+media:
+  - type: photo
+    src: /assets/photos/valley.jpg
     alt: Full moon above a dark forest valley
     caption: Moonlight traces the ridges of the Black Forest.
 ---
 ```
 
-Use `media` in place of `photos` for video posts and mixed slideshows. Add `type: video` to a video entry and use `poster` for its preview image. Place photo entries in the same list in the order you want them shown.
+Add `type: video` to a video entry and use `poster` for its preview image. Place photo entries in the same list in the order you want them shown.
 
 ```yaml
 media:
@@ -26,7 +27,7 @@ media:
     caption: Branches cross the moon as clouds pass.
 ```
 
-For a text article, omit `photos` and `media` and write the article in Markdown below the front matter. Set `cover` for an optional feed thumbnail. Markdown images in the article open in the viewer, with the image title or alt text as a description. To display a caption on the article page too, use the photo include.
+For a text article, omit `media` and write the article in Markdown below the front matter. Set `cover` for an optional feed thumbnail. Markdown images in the article open in the viewer, with the image title or alt text as a description. To display a caption on the article page too, use the photo include.
 
 ```liquid
 {% include photo.html src="/assets/photos/woods.jpg" alt="Trees in a dark woodland" caption="The last of the light catches the trunks." %}
@@ -48,7 +49,7 @@ Set `booking_email` to your address in `_config.yml` to finalize the Contact pag
 
 Open `/admin/` in a browser. For local editing, run `bundle exec jekyll serve`, visit `http://localhost:4000/admin/` in Chrome or Edge, choose **Work with Local Repository**, and select the project root. Local saves write files on disk. Use GitHub sign-in to publish online.
 
-Choose **English originals** or **Croatian originals** to create or edit an entry. Pick a category and set the publication date. For a written article use the Article field and leave the slideshow lists empty. **Insert → Captioned photo** uses the site's CDN-aware photo include. **Pages** contains About and Contact. The optional booking email on Contact overrides the site default.
+Choose **English originals** or **Croatian originals** to create or edit an entry. Pick a category and set the publication date. For a written article use the Article field and leave Slideshow empty. **Insert → Captioned photo** uses the site's CDN-aware photo include. **Pages** contains About and Contact. The optional booking email on Contact overrides the site default.
 
 ### Direct media uploads (Stage 2.1)
 
@@ -77,7 +78,7 @@ For local integration testing use a separate Worker with `EDITOR_ORIGIN` matchin
 
 #### Editing
 
-- **Slideshow** accepts a batch of photos and videos dropped together or chosen from a file picker. **Photo collection** accepts stills. Use one list. The first upload after a page load prompts for the upload passphrase, held in memory until reload. Reload the tab after signing out on a shared device.
+- **Slideshow** accepts a batch of photos and videos dropped together or chosen from a file picker. The first upload after a page load prompts for the upload passphrase, held in memory until reload. Reload the tab after signing out on a shared device.
 - Uploads run in selection order. A failure pauses the queue. Choose **Retry** or **Skip file**. Let the queue finish before saving or leaving. Removing a slide or leaving without saving does not delete uploaded files.
 - Drag the ☰ handle or use the up and down buttons. Add alternative text and an optional caption. Upload a still for each video poster. For broad playback support use H.264 MP4. Files are uploaded as supplied, without transcoding.
 - Use **Article cover** for a written post. In the rich text editor choose **Insert → Captioned photo** and drop a photo into the block. The ordinary Markdown image button still uses Sveltia’s standard picker.
@@ -89,7 +90,7 @@ For local integration testing use a separate Worker with `EDITOR_ORIGIN` matchin
 2. For a custom delivery domain, set `imagekit_endpoint` in `_config.yml` to the public ImageKit URL that the picker returns. Both roots must point to the same folder. This option also enables ImageKit during local development. To preview uploads on the local site, set `image_cdn` to the remote root too and restart Jekyll. With only `/assets/` configured, the CMS retains the local repository picker.
 3. In **/admin/** open a post and choose **Slideshow → Add Slideshow**. Select **photo** or **video** to match the file. Choose **Browse → Open ImageKit**, sign in to the correct ImageKit account, and upload or select a file. Choose **Insert**. Use the `photos/` and `videos/` folders under the delivery root. Use browser-compatible video such as H.264 MP4.
 4. Describe each item in **Alternative text** and optionally add a visible **Caption**. For video, select a still image in **Video poster**. The first slide supplies the grid thumbnail. A video without a poster uses the article cover if available.
-5. Keep one item for a standalone post, or add more and drag them or use the up/down arrows to reorder. Existing **Photo collection** entries work the same way for stills. Use only one list per post. Edit order and files in the original language and translate the text separately.
+5. Keep one item for a standalone post, or add more and drag them or use the up/down arrows to reorder. Edit order and files in the original language and translate the text separately.
 6. Check your previews before saving. Saving online publishes the entry. ImageKit uploads happen immediately, and removing a slide leaves the remote file in place.
 
 The [ImageKit widget](https://sveltiacms.app/docs/media/imagekit) uses each editor’s ImageKit session. Give editors upload access and allow third-party cookies for the widget if sign-in fails. The original picker needs no API keys. GitHub sign-in remains separate.

@@ -78,10 +78,10 @@ if (endpoint || cdn.startsWith('https://')) {
       if (!['posts', 'croatian_posts'].includes(collection.name)) continue;
       collection.fields = collection.fields.map(field => {
         if (field.name === 'cover') return { ...field, widget: 'direct_image' };
-        if (!['media', 'photos'].includes(field.name)) return field;
+        if (field.name !== 'media') return field;
         const { name, label, required, i18n } = field;
         return { name, label, required, i18n, widget: 'direct_gallery',
-          hint: name === 'media' ? 'The first photo or video poster is the thumbnail.' : field.hint };
+          hint: 'The first photo or video poster is the thumbnail.' };
       });
     }
   }
